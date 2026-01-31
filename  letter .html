@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secret Letter</title>
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#1f1c2c,#928dab);
+    font-family: Arial, sans-serif;
+}
+
+.container{
+    text-align:center;
+}
+
+.envelope{
+    position:relative;
+    width:260px;
+    height:170px;
+    background:#e3b28f;
+    border-radius:6px;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+    margin:auto;
+}
+
+.flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:0;
+    height:0;
+    border-left:130px solid transparent;
+    border-right:130px solid transparent;
+    border-top:90px solid #d79c72;
+    transform-origin:top;
+    transition:transform 1s ease;
+    z-index:3;
+}
+
+.letter{
+    position:absolute;
+    left:10px;
+    right:10px;
+    bottom:10px;
+    top:30px;
+    background:white;
+    border-radius:4px;
+    padding:12px;
+    box-sizing:border-box;
+    transform:translateY(100%);
+    transition:transform 1s ease;
+    z-index:1;
+    overflow-y:auto;
+}
+
+.opened .flap{
+    transform:rotateX(180deg);
+}
+
+.opened .letter{
+    transform:translateY(0);
+}
+
+button{
+    margin-top:25px;
+    padding:10px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    background:#ffffff;
+    color:#333;
+}
+
+.message{
+    opacity:0;
+    transition:opacity 0.7s ease;
+    margin-top:5px;
+    font-size:13px;
+    color:#333;
+    line-height:1.5;
+    white-space:pre-line;
+}
+
+.showMessage{
+    opacity:1;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="envelope" id="env">
+        <div class="flap"></div>
+        <div class="letter">
+            <div id="msg" class="message">
+Jaan❤️
+
+Ik I did make a big mistake of doing that and I am really sorry yk that hena.  
+Jaan I only love you you are my life babyy without you I can't think a sec of life.  
+
+Every single day my love you grow more and more and it is not stopping till my death.  
+
+I love you jaan ❤️🫂💋❤️🫂❤️💋😚😚💋❤️🫂  
+
+Mujhe bhi pata ye cheez kesi bani gi or ye cheez mere dimag me kese ayi idk bass aa gyi toh aapke liye try kar raha hu banne ka.  
+
+Sorry jaan sorry sorry sorry fr I sorry ❤️🫂😭  
+
+Pls forgive me 👉🏻
+            </div>
+        </div>
+    </div>
+
+    <button onclick="openLetter()">Open</button>
+</div>
+
+<script>
+function openLetter(){
+    const env = document.getElementById("env");
+    const msg = document.getElementById("msg");
+
+    env.classList.add("opened");
+
+    setTimeout(()=>{
+        msg.classList.add("showMessage");
+    },800);
+}
+</script>
+
+</body>
+</html>
